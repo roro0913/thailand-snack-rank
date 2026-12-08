@@ -95,8 +95,9 @@ function priceText(item) {
   return `${thbText}${unit} (${krwLabel(range)})`;
 }
 function starsHTML(stars) {
-  const full = Math.floor(stars);
-  const half = stars - full >= 0.5;
+  const rounded = Math.round(stars * 2) / 2;
+  const full = Math.floor(rounded);
+  const half = rounded - full === 0.5;
   let s = "";
   for (let i = 0; i < 5; i++) {
     if (i < full) s += "★";
@@ -107,8 +108,8 @@ function starsHTML(stars) {
 }
 
 const BADGES = {
-  new: { icon: "🆕", label: "요즘 핫한 신상·화제", cls: "badge-new" },
-  must: { icon: "🏆", label: "꼭 먹어봐야 할 필수템", cls: "badge-must" }
+  new: { icon: "🆕", label: "신상·화제", cls: "badge-new" },
+  must: { icon: "🏆", label: "필수템", cls: "badge-must" }
 };
 const MEDALS = ["🥇", "🥈", "🥉"];
 

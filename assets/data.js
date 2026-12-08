@@ -229,7 +229,7 @@ const ITEMS = [
     id: "mart-mama", ch: "mart", rank: 4,
     brand: "MAMA",
     name: "마마 라면 10개입",
-    thb: "มาม่า", en: "MAMA Instant Noodles (10 packs)",
+    thai: "มาม่า", en: "MAMA Instant Noodles (10 packs)",
     thb: "65", unit: "10개입",
     taste: "태국 라면의 기준. 똠얌꿍·크림똠얌·매운맛 중 하나만 골라 담으면 됩니다.",
     stars: 4.7, badge: "must",

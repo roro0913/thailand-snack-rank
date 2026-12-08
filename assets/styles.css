@@ -48,14 +48,14 @@ body.locked { overflow: hidden; }
   overflow: hidden;
 }
 .hero::after {
-  content: "🥭";
+  content: "";
   position: absolute;
-  right: -6px;
-  top: -14px;
-  font-size: 132px;
-  line-height: 1;
-  opacity: 0.16;
-  transform: rotate(-12deg);
+  right: -60px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(246, 166, 35, 0.38), rgba(246, 166, 35, 0) 70%);
   pointer-events: none;
 }
 .hero-inner { position: relative; max-width: 1080px; margin: 0 auto; }

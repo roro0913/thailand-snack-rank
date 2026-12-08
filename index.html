@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>🇹🇭 태국 편의점·마트·디저트 랭킹 — 42개 필수템</title>
+<meta name="description" content="세븐일레븐·빅씨·차트라뮤·애프터유·야시장까지, 2026년 12월 기준 태국에서 진짜 먹어야 하는 디저트·간식 42개를 가격(바트·원화)과 함께 정리했습니다." />
+<meta name="theme-color" content="#0f5f5c" />
+<meta property="og:title" content="🇹🇭 태국 편의점·마트·디저트 랭킹" />
+<meta property="og:description" content="핫토스트부터 망고찹쌀밥까지 — 태국 여행 먹킷리스트 42개, 바트·원화 가격 포함" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇹🇭</text></svg>" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">🇹🇭 THAILAND SNACK RANK · 2026.12</span>
+    <h1>태국 편의점·마트·<br /><em>디저트 랭킹</em></h1>
+    <p class="lede">
+      세븐일레븐 핫토스트부터 매바리 망고찹쌀밥, 차트라뮤 타이티까지.
+      방콕·치앙마이 여행 가방에 넣을 <strong>42개</strong>를 실제 가격과 함께 순위로 정리했어요.
+    </p>
+    <div class="hero-meta">
+      <span class="pill">🍽 <strong id="total-count">42</strong>개 수록</span>
+      <span class="pill">🗂 5개 채널</span>
+      <span class="pill rate">💱 <strong id="rate-label">1바트 = 38.95원</strong></span>
+      <span class="pill">📅 기준일 <strong id="updated">2026-12-08</strong></span>
+    </div>
+  </div>
+</header>
+
+<section class="panel" aria-label="필터">
+  <div class="panel-inner">
+    <div class="chips" id="chips" role="tablist" aria-label="채널 선택"></div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="메뉴·브랜드·태국어 이름으로 검색 (예: 핫토스트, 망고, ชาไทย)" autocomplete="off" />
+      </div>
+      <button id="reset" type="button">초기화</button>
+    </div>
+
+    <div class="quick" aria-label="빠른 필터">
+      <button type="button" data-quick="new">🆕 신상만</button>
+      <button type="button" data-quick="must">🏆 필수템만</button>
+      <button type="button" data-quick="under100">💸 100바트 이하</button>
+      <button type="button" data-quick="wish">♡ 찜</button>
+      <button type="button" data-quick="tried">✅ 먹어봄</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="channel-desc" id="channel-desc"></div>
+
+  <div class="list-head">
+    <h2>🏅 채널별 랭킹</h2>
+    <span class="count"><span id="result-count">42개</span></span>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <footer>
+    <p><strong>배지 안내</strong> · 🆕 요즘 핫한 신상·화제 &nbsp;/&nbsp; 🏆 꼭 먹어봐야 할 필수템</p>
+    <p><strong>가격</strong>은 공식 메뉴판·현지 가격표·실방문 후기에서 확인된 값만 적었고, 확인되지 않은 항목은 <em>가격 미확인</em>으로 표시했습니다. 환산은 <span id="rate-note">2026-12-08 매매기준율 1바트 = 38.95원</span> 기준입니다.</p>
+    <p><strong>별점(★)</strong>은 실제 이용자 평점 집계가 아니라 공개 후기·판매량·가격을 종합한 <em>편집 점수</em>입니다. 메뉴·가격은 시점과 지점에 따라 달라질 수 있어요.</p>
+    <p>출처는 각 카드의 <em>출처</em> 링크에 있습니다. · <a href="https://github.com/roro0913/thailand-snack-rank" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+</main>
+
+<button class="bar" id="bar" type="button" aria-label="먹킷리스트 열기">
+  <span class="bar-inner">
+    <span class="label">🧺 내 먹킷리스트 <b id="bar-count">0</b></span>
+    <span class="hint">찜·먹어봄 · 예상 총액</span>
+    <span class="arrow" aria-hidden="true">⌃</span>
+  </span>
+</button>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="먹킷리스트">
+  <div class="drawer-head">
+    <div class="drawer-grab"></div>
+    <div class="drawer-title-row">
+      <h2 class="drawer-title">🧺 내 먹킷리스트</h2>
+      <button id="drawer-close" type="button">닫기</button>
+    </div>
+
+    <div class="progress">
+      <div class="progress-label">
+        <span id="progress-text">아직 비어 있어요</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <span class="cap">예상 총액</span>
+      <span class="thb" id="sum-thb">฿0</span>
+      <span class="krw" id="sum-krw">약 0원</span>
+    </div>
+    <p class="summary-note" id="sum-note">최저가 기준 합계예요</p>
+  </div>
+
+  <div class="drawer-body" id="drawer-body"></div>
+
+  <div class="drawer-foot">
+    <button id="share" type="button">💬 카톡 공유용으로 복사</button>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
